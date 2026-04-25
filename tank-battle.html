@@ -504,7 +504,7 @@ function rectCollide(a, b) {
          a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
-function canMoveTo(x, y, w, h, ignoreEnemy) {
+function canMoveTo(x, y, w, h, ignoreEnemy, skipPlayer) {
   // Map bounds
   if (x < 2 || x + w > W - 2 || y < 2 || y + h > H - 2) return false;
 
@@ -522,8 +522,8 @@ function canMoveTo(x, y, w, h, ignoreEnemy) {
     }
   }
 
-  // Player collision with enemies
-  if (player && player.alive) {
+  // Player collision (skip when checking the player's own movement)
+  if (player && player.alive && !skipPlayer) {
     const pb = player.getBounds();
     if (rectCollide({x, y, w, h}, pb)) return false;
   }
@@ -540,7 +540,7 @@ function canMoveTo(x, y, w, h, ignoreEnemy) {
 }
 
 function canTankMove(tank, nx, ny) {
-  return canMoveTo(nx, ny, tank.w, tank.h, !tank.isPlayer);
+  return canMoveTo(nx, ny, tank.w, tank.h, !tank.isPlayer, tank.isPlayer);
 }
 
 // ============================================================
