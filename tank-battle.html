@@ -256,8 +256,8 @@ function generateMap(level) {
   // Base (eagle) — bottom center
   const baseR = ROWS - 2;
   const baseC = Math.floor(COLS / 2) - 1;
-  // Place bricks around base
-  for (let dr = -1; dr <= 1; dr++) {
+  // Place bricks around base (row 28-29 only, leave row 27 clear for player spawn)
+  for (let dr = 0; dr <= 1; dr++) {
     for (let dc = -2; dc <= 2; dc++) {
       const nr = baseR + dr;
       const nc = baseC + dc;
@@ -384,8 +384,9 @@ class Bullet {
     this.trail.push({ x: this.x, y: this.y });
     if (this.trail.length > 4) this.trail.shift();
 
-    this.x += Math.cos(this.dir * Math.PI / 2) * this.speed;
-    this.y += Math.sin(this.dir * Math.PI / 2) * this.speed;
+    const angle = this.dir * Math.PI / 2 - Math.PI / 2;
+    this.x += Math.cos(angle) * this.speed;
+    this.y += Math.sin(angle) * this.speed;
 
     // Out of bounds
     if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) {
@@ -594,8 +595,9 @@ function updateEnemyAI(enemy) {
 
   // Move
   enemy.dir = enemy.moveDir;
-  const nx = enemy.x + Math.cos(enemy.dir * Math.PI / 2) * enemy.speed;
-  const ny = enemy.y + Math.sin(enemy.dir * Math.PI / 2) * enemy.speed;
+  const eAngle = enemy.dir * Math.PI / 2 - Math.PI / 2;
+  const nx = enemy.x + Math.cos(eAngle) * enemy.speed;
+  const ny = enemy.y + Math.sin(eAngle) * enemy.speed;
 
   if (canTankMove(enemy, nx, ny)) {
     enemy.x = nx;
@@ -604,8 +606,9 @@ function updateEnemyAI(enemy) {
     // Try perpendicular directions
     const tryDirs = [(enemy.dir + 1) % 4, (enemy.dir + 3) % 4];
     for (const d of tryDirs) {
-      const tx = enemy.x + Math.cos(d * Math.PI / 2) * enemy.speed;
-      const ty = enemy.y + Math.sin(d * Math.PI / 2) * enemy.speed;
+      const tAngle = d * Math.PI / 2 - Math.PI / 2;
+      const tx = enemy.x + Math.cos(tAngle) * enemy.speed;
+      const ty = enemy.y + Math.sin(tAngle) * enemy.speed;
       if (canTankMove(enemy, tx, ty)) {
         enemy.x = tx;
         enemy.y = ty;
@@ -642,8 +645,9 @@ function fireBullet(tank) {
   const cx = tank.cx;
   const cy = tank.cy;
   const dir = tank.dir;
-  const offX = Math.cos(dir * Math.PI / 2) * (tank.w / 2 + 4);
-  const offY = Math.sin(dir * Math.PI / 2) * (tank.h / 2 + 4);
+  const bAngle = dir * Math.PI / 2 - Math.PI / 2;
+  const offX = Math.cos(bAngle) * (tank.w / 2 + 4);
+  const offY = Math.sin(bAngle) * (tank.h / 2 + 4);
   const bullet = new Bullet(cx + offX - 3, cy + offY - 3, dir, tank.isPlayer);
   bullets.push(bullet);
 }

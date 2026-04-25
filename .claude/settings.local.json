@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -sL \"https://github.com/cli/cli/releases/download/v2.63.2/gh_2.63.2_windows_amd64.zip\" -o /tmp/gh.zip)",
+      "Bash(winget install *)",
+      "Bash(npm install *)",
+      "Bash(curl -sL -o /dev/null -w \"%{http_code}\" \"https://objects.githubusercontent.com/github-production-release-asset-2e65be/17722339/...\")",
+      "Read(//c/Users/admin/AppData/Local/Temp/WinGet/GitHub.cli.2.91.0//**)",
+      "Bash(git remote *)",
+      "Bash(git push *)",
+      "Bash(git config *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
